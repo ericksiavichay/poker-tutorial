@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Poker Tutorial</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <h1>Poker Tutorial</h1>
+    <nav>
+      <button class="nav-btn active" data-section="intro">Introduction</button>
+      <button class="nav-btn" data-section="hands">Hand Rankings</button>
+      <button class="nav-btn" data-section="rules">Rules &amp; Gameplay</button>
+      <button class="nav-btn" data-section="quiz">Practice Quiz</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Introduction -->
+    <section id="intro" class="section active">
+      <h2>Welcome to Poker</h2>
+      <p>Poker is one of the most popular card games in the world. This tutorial covers <strong>Texas Hold'em</strong>, the most widely played variant.</p>
+
+      <div class="info-grid">
+        <div class="info-card">
+          <div class="info-icon">&#127183;</div>
+          <h3>The Deck</h3>
+          <p>A standard 52-card deck is used. Cards rank from 2 (lowest) to Ace (highest). There are 4 suits: Spades, Hearts, Diamonds, and Clubs.</p>
+        </div>
+        <div class="info-card">
+          <div class="info-icon">&#128101;</div>
+          <h3>Players</h3>
+          <p>2 to 10 players can participate. Each player tries to make the best 5-card hand from their 2 private cards (hole cards) and 5 community cards.</p>
+        </div>
+        <div class="info-card">
+          <div class="info-icon">&#127881;</div>
+          <h3>Objective</h3>
+          <p>Win the pot — the collection of bets — either by having the best hand at showdown or by making all other players fold.</p>
+        </div>
+        <div class="info-card">
+          <div class="info-icon">&#128176;</div>
+          <h3>Betting Rounds</h3>
+          <p>There are 4 betting rounds: Pre-flop, Flop, Turn, and River. Players can check, bet, call, raise, or fold during each round.</p>
+        </div>
+      </div>
+
+      <div class="card-suits">
+        <span class="suit spade">&#9824;</span>
+        <span class="suit heart">&#9829;</span>
+        <span class="suit diamond">&#9830;</span>
+        <span class="suit club">&#9827;</span>
+      </div>
+    </section>
+
+    <!-- Hand Rankings -->
+    <section id="hands" class="section">
+      <h2>Hand Rankings</h2>
+      <p>Hands are ranked from highest to lowest. Click any hand to see an example.</p>
+
+      <div class="hands-list">
+        <div class="hand-item" data-hand="royal-flush">
+          <div class="hand-rank">1</div>
+          <div class="hand-info">
+            <h3>Royal Flush</h3>
+            <p>A, K, Q, J, 10 — all the same suit. The best possible hand.</p>
+          </div>
+          <div class="hand-cards" id="cards-royal-flush"></div>
+        </div>
+
+        <div class="hand-item" data-hand="straight-flush">
+          <div class="hand-rank">2</div>
+          <div class="hand-info">
+            <h3>Straight Flush</h3>
+            <p>Five consecutive cards of the same suit.</p>
+          </div>
+          <div class="hand-cards" id="cards-straight-flush"></div>
+        </div>
+
+        <div class="hand-item" data-hand="four-of-a-kind">
+          <div class="hand-rank">3</div>
+          <div class="hand-info">
+            <h3>Four of a Kind</h3>
+            <p>Four cards of the same rank.</p>
+          </div>
+          <div class="hand-cards" id="cards-four-of-a-kind"></div>
+        </div>
+
+        <div class="hand-item" data-hand="full-house">
+          <div class="hand-rank">4</div>
+          <div class="hand-info">
+            <h3>Full House</h3>
+            <p>Three of a kind plus a pair.</p>
+          </div>
+          <div class="hand-cards" id="cards-full-house"></div>
+        </div>
+
+        <div class="hand-item" data-hand="flush">
+          <div class="hand-rank">5</div>
+          <div class="hand-info">
+            <h3>Flush</h3>
+            <p>Any five cards of the same suit, not in sequence.</p>
+          </div>
+          <div class="hand-cards" id="cards-flush"></div>
+        </div>
+
+        <div class="hand-item" data-hand="straight">
+          <div class="hand-rank">6</div>
+          <div class="hand-info">
+            <h3>Straight</h3>
+            <p>Five consecutive cards of mixed suits.</p>
+          </div>
+          <div class="hand-cards" id="cards-straight"></div>
+        </div>
+
+        <div class="hand-item" data-hand="three-of-a-kind">
+          <div class="hand-rank">7</div>
+          <div class="hand-info">
+            <h3>Three of a Kind</h3>
+            <p>Three cards of the same rank.</p>
+          </div>
+          <div class="hand-cards" id="cards-three-of-a-kind"></div>
+        </div>
+
+        <div class="hand-item" data-hand="two-pair">
+          <div class="hand-rank">8</div>
+          <div class="hand-info">
+            <h3>Two Pair</h3>
+            <p>Two different pairs of cards.</p>
+          </div>
+          <div class="hand-cards" id="cards-two-pair"></div>
+        </div>
+
+        <div class="hand-item" data-hand="one-pair">
+          <div class="hand-rank">9</div>
+          <div class="hand-info">
+            <h3>One Pair</h3>
+            <p>Two cards of the same rank.</p>
+          </div>
+          <div class="hand-cards" id="cards-one-pair"></div>
+        </div>
+
+        <div class="hand-item" data-hand="high-card">
+          <div class="hand-rank">10</div>
+          <div class="hand-info">
+            <h3>High Card</h3>
+            <p>No matching cards. The highest card plays.</p>
+          </div>
+          <div class="hand-cards" id="cards-high-card"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Rules & Gameplay -->
+    <section id="rules" class="section">
+      <h2>Rules &amp; Gameplay</h2>
+
+      <div class="rules-container">
+        <div class="round-diagram">
+          <h3>How a Hand Plays Out</h3>
+          <div class="rounds">
+            <div class="round">
+              <div class="round-number">1</div>
+              <div class="round-content">
+                <h4>Pre-Flop</h4>
+                <p>Each player is dealt 2 private hole cards. The small blind and big blind post forced bets. Betting begins with the player left of the big blind.</p>
+                <div class="community-cards-demo">
+                  <div class="card-back">?</div>
+                  <div class="card-back">?</div>
+                </div>
+              </div>
+            </div>
+            <div class="round">
+              <div class="round-number">2</div>
+              <div class="round-content">
+                <h4>The Flop</h4>
+                <p>Three community cards are revealed face-up. Another round of betting follows, starting with the first active player left of the dealer.</p>
+                <div class="community-cards-demo" id="flop-cards"></div>
+              </div>
+            </div>
+            <div class="round">
+              <div class="round-number">3</div>
+              <div class="round-content">
+                <h4>The Turn</h4>
+                <p>A fourth community card is revealed. Another round of betting takes place.</p>
+                <div class="community-cards-demo" id="turn-cards"></div>
+              </div>
+            </div>
+            <div class="round">
+              <div class="round-number">4</div>
+              <div class="round-content">
+                <h4>The River</h4>
+                <p>The fifth and final community card is revealed. The last round of betting occurs. If multiple players remain, there is a showdown.</p>
+                <div class="community-cards-demo" id="river-cards"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="actions-box">
+          <h3>Player Actions</h3>
+          <div class="action-list">
+            <div class="action">
+              <span class="action-name check">Check</span>
+              <span class="action-desc">Pass the action without betting (only if no bet has been made).</span>
+            </div>
+            <div class="action">
+              <span class="action-name bet">Bet</span>
+              <span class="action-desc">Place the first wager in a betting round.</span>
+            </div>
+            <div class="action">
+              <span class="action-name call">Call</span>
+              <span class="action-desc">Match the current highest bet to stay in the hand.</span>
+            </div>
+            <div class="action">
+              <span class="action-name raise">Raise</span>
+              <span class="action-desc">Increase the current bet amount, forcing others to match.</span>
+            </div>
+            <div class="action">
+              <span class="action-name fold">Fold</span>
+              <span class="action-desc">Discard your hand and forfeit any bets made this round.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="blinds-box">
+          <h3>Blinds &amp; Dealer Button</h3>
+          <p>The <strong>dealer button</strong> rotates clockwise each hand. The player immediately left of the button posts the <strong>small blind</strong> (half the minimum bet), and the next player posts the <strong>big blind</strong> (the minimum bet). This ensures there is always money in the pot.</p>
+          <div class="table-diagram">
+            <div class="table-seat dealer">D<br/><small>Dealer</small></div>
+            <div class="table-seat sb">SB<br/><small>Small Blind</small></div>
+            <div class="table-seat bb">BB<br/><small>Big Blind</small></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Practice Quiz -->
+    <section id="quiz" class="section">
+      <h2>Practice Quiz</h2>
+      <p>Test your knowledge of poker hand rankings!</p>
+
+      <div class="quiz-container">
+        <div id="quiz-question-area">
+          <p class="quiz-prompt" id="quiz-prompt">Loading question...</p>
+          <div class="quiz-hand" id="quiz-hand"></div>
+          <div class="quiz-options" id="quiz-options"></div>
+          <div class="quiz-feedback" id="quiz-feedback"></div>
+        </div>
+        <div class="quiz-score">
+          <span>Score: </span>
+          <span id="score-correct">0</span>
+          <span> / </span>
+          <span id="score-total">0</span>
+          <button id="reset-quiz" class="btn-secondary">Reset</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
